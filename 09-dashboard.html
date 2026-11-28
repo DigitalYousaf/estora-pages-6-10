@@ -3,59 +3,48 @@
 <title>Agent Dashboard — ESTORA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><script src="https://unpkg.com/lucide@latest"></script></head>
+<link rel="stylesheet" href="style.css"><script src="https://unpkg.com/lucide@latest"></script><script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script></head>
 <body><div class="page">
 <div class="dash">
 <aside class="sidebar">
 <a class="logo" href="index.html"><i data-lucide="home"></i>ESTORA</a>
 <a class="side-link active" href="09-dashboard.html"><i data-lucide="layout-dashboard"></i>Dashboard</a>
-<a class="side-link" href="10-add-listing.html"><i data-lucide="plus-circle"></i>My Listings</a>
-<a class="side-link" href="#inquiries"><i data-lucide="message-square"></i>Inquiries <span class="badge badge-gold" style="margin-left:auto">36</span></a>
-<a class="side-link" href="index.html"><i data-lucide="heart"></i>Saved</a>
-<a class="side-link" href="06-contact.html"><i data-lucide="mail"></i>Contact</a>
+<a class="side-link" href="10-add-listing.html"><i data-lucide="building-2"></i>My Listings</a>
+<a class="side-link" href="#inquiries"><i data-lucide="message-square"></i>Inquiries</a>
+<a class="side-link" href="#property-views"><i data-lucide="bar-chart-3"></i>Analytics</a>
 <a class="side-link" href="08-signin.html"><i data-lucide="settings"></i>Settings</a>
 <div class="spacer"></div>
-<div style="display:flex;gap:16px;align-items:center;padding:16px;border-top:1px solid #333">
-<img class="avatar" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="Adam Smith">
-<div><p style="font-weight:700">Adam Smith</p><p style="color:#B8B2A4;font-size:14px">Real Estate Agent</p></div>
-</div>
-<a class="side-link" href="08-signin.html"><i data-lucide="log-out"></i>Log out</a>
+<a class="side-link" href="08-signin.html"><i data-lucide="log-out"></i>Logout</a>
 </aside>
 <main class="dash-main">
 <div class="topbar">
-<div><p class="eyebrow">09 — Agent Dashboard</p><h1 style="font-size:40px">Good morning, Adam</h1></div>
-<div class="search-box"><i data-lucide="search" style="width:20px;height:20px;color:var(--grey)"></i><input placeholder="Search listings, clients, places…"></div>
-<a class="btn btn-gold" href="10-add-listing.html"><i data-lucide="plus"></i>Add Listing</a>
-<img class="avatar" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="Adam Smith">
+<div><p class="eyebrow">09 — Agent Dashboard</p><h1 style="font-size:40px">Dashboard</h1></div>
+<img class="avatar" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="Adam Smith" style="margin-left:auto">
 </div>
-<div class="stats">
-<div class="stat"><p class="label">Total Listings</p><p class="num">12</p><p class="delta">▲ 2 this month</p></div>
-<div class="stat"><p class="label">Total Views</p><p class="num">4,280</p><p class="delta">▲ 18% this week</p></div>
-<div class="stat"><p class="label">Inquiries</p><p class="num">36</p><p class="delta">▲ 6 new today</p></div>
-<div class="stat"><p class="label">Saved</p><p class="num">128</p><p class="delta">▲ 9 this week</p></div>
+<div class="stats" style="grid-template-columns:repeat(3,1fr)">
+<div class="stat"><p class="label">Total Listings</p><p class="num">24</p></div>
+<div class="stat"><p class="label">Total Inquiries</p><p class="num">124</p></div>
+<div class="stat"><p class="label">Total Views</p><p class="num">12.5K</p></div>
 </div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px">
-<div class="card card-pad"><h2 style="font-size:24px">Views — last 7 days</h2><p class="lead">Mon to Sun · Total 4,280 views</p>
-<div class="chart-bars"><div style="height:40%"><span>320</span></div><div style="height:55%"><span>480</span></div><div style="height:50%"><span>440</span></div><div style="height:70%"><span>610</span></div><div style="height:85%"><span>760</span></div><div style="height:100%;background:#1A1A1A"><span>920</span></div><div style="height:65%"><span>750</span></div></div>
-<p style="display:flex;justify-content:space-between;color:var(--grey);font-size:14px"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></p></div>
-<div class="card card-pad" id="inquiries"><h2 style="font-size:24px">Recent inquiries</h2>
-<div style="margin-top:24px;display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;gap:16px"><div style="width:48px;height:48px;border-radius:50%;background:#F7ECD7;display:flex;align-items:center;justify-content:center;font-weight:700">SJ</div><div><p><strong>Sarah Johnson</strong> · 2 hours ago</p><p style="color:var(--grey)">“Can I book a viewing for the Modern Villa in Beverly Hills this weekend?”</p></div></div>
-<div style="display:flex;gap:16px"><div style="width:48px;height:48px;border-radius:50%;background:#E6F4EC;display:flex;align-items:center;justify-content:center;font-weight:700">MK</div><div><p><strong>Michael Khan</strong> · 5 hours ago</p><p style="color:var(--grey)">“Is the Luxury Apartment in Downtown still available?”</p></div></div>
-<div style="display:flex;gap:16px"><div style="width:48px;height:48px;border-radius:50%;background:#F0EDE7;display:flex;align-items:center;justify-content:center;font-weight:700">EA</div><div><p><strong>Emma Ali</strong> · Yesterday</p><p style="color:var(--grey)">“What is the monthly rent for the Family Home in Dallas?”</p></div></div>
+<div class="card card-pad" id="property-views" style="margin-bottom:32px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:24px">Property Views</h2><span style="color:var(--grey);font-size:14px">Last 30 Days</span></div>
+<svg viewBox="0 0 800 240" style="width:100%;height:240px;margin-top:24px" role="img" aria-label="Property views line chart for the last 30 days">
+<line x1="0" y1="60" x2="800" y2="60" stroke="#E8E5DF" stroke-width="1"/><line x1="0" y1="120" x2="800" y2="120" stroke="#E8E5DF" stroke-width="1"/><line x1="0" y1="180" x2="800" y2="180" stroke="#E8E5DF" stroke-width="1"/>
+<path d="M0,150 L100,120 L200,140 L300,90 L400,110 L500,70 L600,100 L700,60 L800,80 L800,240 L0,240 Z" fill="rgba(193,154,91,.12)"/>
+<polyline points="0,150 100,120 200,140 300,90 400,110 500,70 600,100 700,60 800,80" fill="none" stroke="#C19A5B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="700" cy="60" r="6" fill="#C19A5B"/><circle cx="700" cy="60" r="10" fill="none" stroke="#C19A5B" stroke-width="2"/>
+</svg>
+<p style="display:flex;justify-content:space-between;color:var(--grey);font-size:14px"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></p>
+</div>
+<div class="card card-pad" id="inquiries">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="font-size:24px">Recent Inquiries</h2><a class="link" href="06-contact.html">View All</a></div>
+<div style="margin-top:24px;display:flex;gap:16px;align-items:center">
+<div style="width:48px;height:48px;border-radius:50%;background:#F7ECD7;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">JD</div>
+<div style="flex:1"><p><strong>John Doe</strong></p><p style="color:var(--grey)">Interested in 123 Main St.</p></div>
+<span style="color:var(--grey);font-size:14px">2h ago</span>
 </div>
 <a class="btn btn-outline btn-block" style="margin-top:24px" href="06-contact.html">Reply in Contact Form</a>
-</div>
-</div>
-<div class="card" style="overflow:hidden">
-<div style="display:flex;justify-content:space-between;align-items:center;padding:24px 32px"><h2 style="font-size:24px">My Listings</h2><a class="link" href="10-add-listing.html">Add new listing →</a></div>
-<table class="table"><thead><tr><th>Property</th><th>Price</th><th>Status</th><th>Views</th><th>Actions</th></tr></thead><tbody>
-<tr><td><div style="display:flex;gap:16px;align-items:center"><img class="thumb" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=400&q=80" alt="Modern Villa"><div><p class="listing-title">Modern Villa in Beverly Hills</p><p class="listing-sub">Beverly Hills, CA · 4 beds · 3 baths · 3,200 sq ft</p></div></div></td><td><strong>$850,000</strong></td><td><span class="badge badge-success"><i data-lucide="check-circle-2"></i>Active</span></td><td>1,240</td><td><a class="link" href="06-contact.html">View</a> · <a class="link" href="10-add-listing.html">Edit</a></td></tr>
-<tr><td><div style="display:flex;gap:16px;align-items:center"><img class="thumb" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=80" alt="Luxury Apartment"><div><p class="listing-title">Luxury Apartment</p><p class="listing-sub">Downtown · 2 beds · 2 baths · 1,800 sq ft</p></div></div></td><td><strong>$620,000</strong></td><td><span class="badge badge-success"><i data-lucide="check-circle-2"></i>Active</span></td><td>980</td><td><a class="link" href="06-contact.html">View</a> · <a class="link" href="10-add-listing.html">Edit</a></td></tr>
-<tr><td><div style="display:flex;gap:16px;align-items:center"><img class="thumb" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=400&q=80" alt="Villa with pool"><div><p class="listing-title">Villa with Pool</p><p class="listing-sub">Miami · 5 beds · 4 baths · 4,100 sq ft</p></div></div></td><td><strong>$1,200,000</strong></td><td><span class="badge badge-warning"><i data-lucide="clock"></i>Pending</span></td><td>860</td><td><a class="link" href="06-contact.html">View</a> · <a class="link" href="10-add-listing.html">Edit</a></td></tr>
-<tr><td><div style="display:flex;gap:16px;align-items:center"><img class="thumb" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=400&q=80" alt="Family Home"><div><p class="listing-title">Family Home</p><p class="listing-sub">Dallas · 3 beds · 2 baths · 2,150 sq ft</p></div></div></td><td><strong>$540,000</strong></td><td><span class="badge badge-grey"><i data-lucide="check"></i>Sold</span></td><td>720</td><td><a class="link" href="06-contact.html">View</a></td></tr>
-</tbody></table>
-<div style="padding:24px 32px"><p style="color:var(--grey)">Empty state: if you have no listings yet, this table shows “No listings yet — add your first listing.”</p></div>
+<a class="btn btn-gold btn-block" style="margin-top:16px" href="10-add-listing.html"><i data-lucide="plus"></i>Add Listing</a>
 </div>
 </main>
 </div></div><script>lucide.createIcons();</script></body></html>
