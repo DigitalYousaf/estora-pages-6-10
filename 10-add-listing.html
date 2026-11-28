@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Add Listing — ESTORA</title>
+<title>Add Property Listing — ESTORA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><script src="https://unpkg.com/lucide@latest"></script></head>
+<link rel="stylesheet" href="style.css"><script src="https://unpkg.com/lucide@latest"></script><script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script></head>
 <body><div class="page">
 <header class="header"><div class="wrap header-inner">
 <a class="logo" href="index.html"><i data-lucide="home"></i>ESTORA</a>
@@ -11,46 +11,22 @@
 <div class="header-right"><a class="btn btn-outline btn-sm" href="09-dashboard.html"><i data-lucide="arrow-left"></i>Back to Dashboard</a></div>
 </div></header>
 <main class="section"><div class="wrap">
-<p class="eyebrow">10 — Add Listing Form</p>
-<h1 style="font-size:48px;margin:16px 0 8px">Add a new listing</h1>
-<p class="lead">Publish a property in three steps. Fields marked * are required.</p>
-<div class="steps">
-<div class="step active"><span class="n">1</span><div><strong>Property Details</strong><br><span style="color:var(--grey);font-size:14px">Title, type, rooms</span></div></div>
-<div class="step"><span class="n">2</span><div><strong>Photos</strong><br><span style="color:var(--grey);font-size:14px">At least 3 photos</span></div></div>
-<div class="step"><span class="n">3</span><div><strong>Price &amp; Publish</strong><br><span style="color:var(--grey);font-size:14px">Price, publish</span></div></div>
-</div>
+<p class="eyebrow">10 — Add Property Listing</p>
+<p style="margin-top:16px"><a class="link" href="09-dashboard.html" style="color:var(--ink);text-decoration:none;font-weight:600"><i data-lucide="arrow-left" style="width:18px;height:18px;vertical-align:-3px"></i> Add New Property</a></p>
+<h1 style="font-size:40px;margin:16px 0 32px">Property Details</h1>
 <form class="card card-pad" id="listingForm" novalidate>
-<div class="field"><label for="title">Property title <span class="req">*</span></label><input class="input" id="title" type="text" placeholder="Modern Villa in Beverly Hills" value="Modern Villa in Beverly Hills"><p class="error-text" id="titleErr" hidden><i data-lucide="alert-circle"></i>Please enter a property title.</p></div>
-<div class="row2">
-<div class="field"><label for="type">Property type <span class="req">*</span></label><select class="input" id="type"><option>House</option><option>Apartment</option><option selected>Villa</option><option>Townhouse</option></select></div>
-<div class="field"><label for="location">Location <span class="req">*</span></label><input class="input" id="location" type="text" placeholder="Beverly Hills, CA" value="Beverly Hills, CA"></div>
+<div class="listing-grid">
+<div>
+<div class="field"><label for="title">Title <span class="req">*</span></label><input class="input" id="title" type="text" placeholder="Modern Villa in Beverly Hills" value="Modern Villa in Beverly Hills"><p class="error-text" id="titleErr" hidden><i data-lucide="alert-circle"></i>Please enter a property title.</p></div>
+<div class="field"><label for="price">Price <span class="req">*</span></label><input class="input" id="price" type="number" min="0" placeholder="850000" value="850000"><p class="error-text" id="priceErr" hidden><i data-lucide="alert-circle"></i>Please enter a price above $0.</p></div>
+<div class="field"><label for="type">Property Type</label><select class="input" id="type"><option selected>House</option><option>Apartment</option><option>Villa</option><option>Townhouse</option></select></div>
+<div class="field" style="margin-bottom:0"><label for="beds">Bedrooms</label><select class="input" id="beds"><option value="" selected>Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
 </div>
-<div class="row3">
-<div class="field"><label for="beds">Bedrooms</label><input class="input" id="beds" type="number" min="0" value="4"></div>
-<div class="field"><label for="baths">Bathrooms</label><input class="input" id="baths" type="number" min="0" value="3"></div>
-<div class="field"><label for="area">Area (sq ft)</label><input class="input" id="area" type="number" min="0" value="3200"></div>
+<div class="field" style="margin-bottom:0"><label>Upload Photos</label>
+<div class="upload" style="height:calc(100% - 32px);display:flex;flex-direction:column;justify-content:center"><i data-lucide="upload-cloud"></i><p><strong>Upload Photos</strong></p><p class="hint">Drag &amp; drop images</p><button class="btn btn-outline btn-sm" type="button" style="margin-top:16px" onclick="showToast('Choose photos from your device to upload.');">Choose photos</button></div>
 </div>
-<div class="field"><label for="desc">Description <span class="req">*</span></label><textarea class="input" id="desc">A bright modern villa with an open living room, large glass windows, a private garden and a double garage. Quiet street, close to schools and shops in Beverly Hills.</textarea></div>
-<div class="field"><label>Amenities</label><div style="display:flex;gap:24px;flex-wrap:wrap">
-<label class="check"><input type="checkbox" checked> Swimming pool</label>
-<label class="check"><input type="checkbox" checked> Garage</label>
-<label class="check"><input type="checkbox"> Garden</label>
-<label class="check"><input type="checkbox" checked> Air conditioning</label>
-<label class="check"><input type="checkbox"> Balcony</label>
-<label class="check"><input type="checkbox"> Smart home</label>
-</div></div>
-<div class="field"><label>Photos — Step 2</label>
-<div class="upload"><i data-lucide="image-plus"></i><p><strong>Drag photos here, or click to upload</strong></p><p class="hint">JPG or PNG, at least 3 photos. First photo is the cover photo.</p><button class="btn btn-outline btn-sm" type="button" style="margin-top:16px">Choose photos</button></div>
-<div class="photo-grid">
-<img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" alt="Villa exterior">
-<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Living room interior">
-<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Modern home exterior">
-</div></div>
-<div class="row2">
-<div class="field"><label for="price">Price (USD) <span class="req">*</span></label><input class="input" id="price" type="number" min="0" placeholder="850000" value="850000"><p class="error-text" id="priceErr" hidden><i data-lucide="alert-circle"></i>Please enter a price above $0.</p></div>
-<div class="field"><label for="status">Listing status</label><select class="input" id="status"><option selected>Active</option><option>Pending</option><option>Draft</option></select></div>
 </div>
-<div style="display:flex;gap:16px"><button class="btn btn-gold" type="submit" style="flex:1"><i data-lucide="check"></i>Publish Listing</button><button class="btn btn-outline" type="button" onclick="showToast('Draft saved. You can finish it later from your dashboard.')">Save Draft</button><a class="btn btn-outline" href="09-dashboard.html">Cancel</a></div>
+<div style="display:flex;gap:16px;margin-top:32px"><button class="btn btn-gold" type="submit" style="flex:1"><i data-lucide="check"></i>Publish Listing</button><a class="btn btn-outline" href="09-dashboard.html">Cancel</a></div>
 </form>
 </div></main>
 <footer class="footer"><div class="wrap footer-inner"><span>ESTORA — Find Your Place. Live Your Story.</span><span><a href="09-dashboard.html">Back to Dashboard</a> · <a href="index.html">All pages 6–10</a></span></div></footer>
