@@ -3,29 +3,35 @@
 <title>Sign In — ESTORA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><script src="https://unpkg.com/lucide@latest"></script></head>
+<link rel="stylesheet" href="style.css"><script src="https://unpkg.com/lucide@latest"></script><script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script></head>
 <body><div class="page">
-<div class="split">
-<div class="split-form">
-<a class="logo" href="index.html" style="margin-bottom:32px"><i data-lucide="home"></i>ESTORA</a>
-<p class="eyebrow">08 — Sign In</p>
-<h1 style="font-size:40px;margin:8px 0">Welcome back</h1>
-<p class="lead">Sign in to see your saved properties and your dashboard.</p>
-<div class="card card-pad" style="background:#FDF3E0;border-color:#F0D9A8;margin-top:32px;display:flex;gap:16px"><i data-lucide="info" style="width:24px;height:24px;color:var(--warning);flex:none"></i><p><strong>Demo account:</strong> adam@estora.com · Password: estora123<br><span style="color:var(--grey)">Try a wrong password to see the error message.</span></p></div>
+<header class="header"><div class="wrap header-inner">
+<a class="logo" href="index.html"><i data-lucide="home"></i>ESTORA</a>
+<nav class="nav"><a href="index.html">Home</a><a href="06-contact.html">Contact</a><a href="09-dashboard.html">Agents</a></nav>
+<div class="header-right"><a class="btn btn-outline btn-sm" href="08-signin.html">Sign in</a><a class="btn btn-dark btn-sm" href="07-signup.html">Sign up</a></div>
+</div></header>
+<main class="section auth-page"><div class="wrap">
+<div class="auth-card card">
+<p class="eyebrow" style="text-align:center">08 — Sign In</p>
+<h1 style="font-size:40px;margin:8px 0;text-align:center">Welcome Back</h1>
+<p class="lead" style="text-align:center">Sign in to continue your journey</p>
 <form id="signinForm" style="margin-top:32px" novalidate>
-<div class="field"><label for="email">Email <span class="req">*</span></label><input class="input" id="email" type="email" placeholder="adam@estora.com" value="adam@estora.com"></div>
-<div class="field"><label for="pw">Password <span class="req">*</span></label><input class="input" id="pw" type="password" placeholder="Your password" value="estora123"><p class="error-text" id="pwErr" hidden><i data-lucide="alert-circle"></i>Incorrect email or password. Please try again, or reset your password.</p></div>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px"><label class="check" style="margin:0"><input type="checkbox" checked> <span>Remember me</span></label><a class="link" href="#" onclick="showToast('Password reset link sent to your email.');return false;">Forgot password?</a></div>
+<div class="field"><div class="input-icon"><i data-lucide="mail"></i><input class="input" id="email" type="email" placeholder="Email Address" aria-label="Email Address" value="adam@estora.com"></div></div>
+<div class="field"><div class="input-icon"><i data-lucide="lock"></i><input class="input" id="pw" type="password" placeholder="Password" aria-label="Password" value="estora123"></div><p class="error-text" id="pwErr" hidden><i data-lucide="alert-circle"></i>Incorrect email or password. Please try again.</p></div>
+<p style="text-align:right;margin:-8px 0 24px"><a class="link" href="#" onclick="showToast('Password reset link sent to your email.');return false;">Forgot Password?</a></p>
 <button class="btn btn-gold btn-block" type="submit" id="submitBtn">Sign In</button>
-<p style="text-align:center;margin-top:24px">Don't have an account? <a class="link" href="07-signup.html">Sign up</a></p>
-<p style="text-align:center;margin-top:8px"><a class="link" href="06-contact.html">Contact an agent</a> · <a class="link" href="index.html">Back to all pages</a></p>
 </form>
+<div class="divider"><span>or continue with</span></div>
+<div class="social-row">
+<button class="btn btn-outline social-btn" type="button" onclick="showToast('Google sign in is coming soon. Please use the form above.');"><span class="social-g">G</span>Google</button>
+<button class="btn btn-outline social-btn" type="button" onclick="showToast('Apple sign in is coming soon. Please use the form above.');"><i data-lucide="apple"></i>Apple</button>
 </div>
-<div class="split-photo">
-<img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" alt="Luxury villa with pool at dusk">
-<div class="overlay"><p class="eyebrow" style="color:#E8C98A">Saved for you</p><h1 style="font-size:48px;margin:16px 0">Your dream home<br>is waiting.</h1><p style="font-size:18px;color:#EDE8DE">12 saved properties, including the Modern Villa in Beverly Hills — $850,000.</p></div>
+<p style="text-align:center;margin-top:24px">Don't have an account? <a class="link" href="07-signup.html">Sign Up</a></p>
+<p style="text-align:center;margin-top:8px"><a class="link" href="06-contact.html">Contact us</a> · <a class="link" href="index.html">Back to all pages</a></p>
 </div>
-</div></div>
+</div></main>
+<footer class="footer"><div class="wrap footer-inner"><span>ESTORA — Find Your Place. Live Your Story.</span><span>Pages 6–10 · Desktop 1440 × 1024</span></div></footer>
+</div>
 <div class="toast" id="toast"><i data-lucide="check-circle-2"></i><span id="toastText">Signed in. Welcome back, Adam.</span></div>
 <script>
 lucide.createIcons();
@@ -38,7 +44,7 @@ document.getElementById('signinForm').addEventListener('submit',function(e){
    document.getElementById('pwErr').hidden=false; document.getElementById('pw').classList.add('error'); return;
  }
  document.getElementById('pwErr').hidden=true; document.getElementById('pw').classList.remove('error');
- btn.disabled=true; btn.innerHTML='Signing in…';
+ btn.disabled=true; btn.textContent='Signing in…';
  setTimeout(()=>{showToast('Signed in. Welcome back, Adam.'); setTimeout(()=>{window.location.href='09-dashboard.html';},1000);},800);
 });
 </script></body></html>
