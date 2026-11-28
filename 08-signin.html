@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign In — ESTORA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><script src="https://unpkg.com/lucide@latest"></script></head>
+<body><div class="page">
+<div class="split">
+<div class="split-form">
+<a class="logo" href="index.html" style="margin-bottom:32px"><i data-lucide="home"></i>ESTORA</a>
+<p class="eyebrow">08 — Sign In</p>
+<h1 style="font-size:40px;margin:8px 0">Welcome back</h1>
+<p class="lead">Sign in to see your saved properties and your dashboard.</p>
+<div class="card card-pad" style="background:#FDF3E0;border-color:#F0D9A8;margin-top:32px;display:flex;gap:16px"><i data-lucide="info" style="width:24px;height:24px;color:var(--warning);flex:none"></i><p><strong>Demo account:</strong> adam@estora.com · Password: estora123<br><span style="color:var(--grey)">Try a wrong password to see the error message.</span></p></div>
+<form id="signinForm" style="margin-top:32px" novalidate>
+<div class="field"><label for="email">Email <span class="req">*</span></label><input class="input" id="email" type="email" placeholder="adam@estora.com" value="adam@estora.com"></div>
+<div class="field"><label for="pw">Password <span class="req">*</span></label><input class="input" id="pw" type="password" placeholder="Your password" value="estora123"><p class="error-text" id="pwErr" hidden><i data-lucide="alert-circle"></i>Incorrect email or password. Please try again, or reset your password.</p></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px"><label class="check" style="margin:0"><input type="checkbox" checked> <span>Remember me</span></label><a class="link" href="#" onclick="showToast('Password reset link sent to your email.');return false;">Forgot password?</a></div>
+<button class="btn btn-gold btn-block" type="submit" id="submitBtn">Sign In</button>
+<p style="text-align:center;margin-top:24px">Don't have an account? <a class="link" href="07-signup.html">Sign up</a></p>
+<p style="text-align:center;margin-top:8px"><a class="link" href="06-contact.html">Contact an agent</a> · <a class="link" href="index.html">Back to all pages</a></p>
+</form>
+</div>
+<div class="split-photo">
+<img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80" alt="Luxury villa with pool at dusk">
+<div class="overlay"><p class="eyebrow" style="color:#E8C98A">Saved for you</p><h1 style="font-size:48px;margin:16px 0">Your dream home<br>is waiting.</h1><p style="font-size:18px;color:#EDE8DE">12 saved properties, including the Modern Villa in Beverly Hills — $850,000.</p></div>
+</div>
+</div></div>
+<div class="toast" id="toast"><i data-lucide="check-circle-2"></i><span id="toastText">Signed in. Welcome back, Adam.</span></div>
+<script>
+lucide.createIcons();
+function showToast(msg){const t=document.getElementById('toast'); document.getElementById('toastText').textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),4000);}
+document.getElementById('signinForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const email=document.getElementById('email').value.trim(), pw=document.getElementById('pw').value;
+ const btn=document.getElementById('submitBtn');
+ if(email!=='adam@estora.com' || pw!=='estora123'){
+   document.getElementById('pwErr').hidden=false; document.getElementById('pw').classList.add('error'); return;
+ }
+ document.getElementById('pwErr').hidden=true; document.getElementById('pw').classList.remove('error');
+ btn.disabled=true; btn.innerHTML='Signing in…';
+ setTimeout(()=>{showToast('Signed in. Welcome back, Adam.'); setTimeout(()=>{window.location.href='09-dashboard.html';},1000);},800);
+});
+</script></body></html>
