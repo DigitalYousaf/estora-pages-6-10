@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact Agent — ESTORA</title>
+<title>Contact Form — ESTORA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"><script src="https://unpkg.com/lucide@latest"></script><script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script></head>
@@ -12,51 +12,33 @@
 </div></header>
 <main class="section"><div class="wrap">
 <p class="eyebrow">06 — Contact Form</p>
-<h1 style="font-size:48px;margin:16px 0 8px">Contact the agent</h1>
-<p class="lead">Ask a question, book a viewing, or make an offer. Adam usually replies within 24 hours.</p>
-<div style="display:grid;grid-template-columns:420px 1fr;gap:32px;margin-top:48px;align-items:start">
-<!-- property context -->
-<aside class="card" style="overflow:hidden">
-<img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80" alt="Modern Villa in Beverly Hills at dusk" style="height:240px;width:100%;object-fit:cover">
-<div style="padding:24px">
-<p style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#C19A5B">$850,000</p>
-<h2 style="font-size:24px;margin:8px 0">Modern Villa in Beverly Hills</h2>
-<p style="color:var(--grey);display:flex;gap:8px;align-items:center"><i data-lucide="map-pin" style="width:18px;height:18px"></i>Beverly Hills, CA</p>
-<p style="margin-top:16px;display:flex;gap:24px;flex-wrap:wrap"><span style="display:flex;gap:8px;align-items:center"><i data-lucide="bed-double" style="width:18px;height:18px"></i>4 Beds</span><span style="display:flex;gap:8px;align-items:center"><i data-lucide="bath" style="width:18px;height:18px"></i>3 Baths</span><span style="display:flex;gap:8px;align-items:center"><i data-lucide="ruler" style="width:18px;height:18px"></i>3,200 sq ft</span></p>
-<hr style="border:0;border-top:1px solid var(--grey-line);margin:24px 0">
-<div style="display:flex;gap:16px;align-items:center">
-<img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="Adam Smith" style="width:64px;height:64px;border-radius:50%;object-fit:cover">
-<div><p style="font-weight:700">Adam Smith</p><p style="color:var(--grey)">Real Estate Agent</p><p style="color:var(--gold-dark);font-weight:600">★ 4.8 (129 Reviews)</p></div>
+<div class="contact-split card">
+<div class="contact-photo">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Bright living room with large windows">
+<div class="contact-photo-text">
+<h1 style="font-size:40px;color:#fff">Get in Touch</h1>
+<p style="color:#EDE8DE;margin-top:8px">Have a question? We're here to help you.</p>
+<div class="contact-lines">
+<p><i data-lucide="phone"></i>+1 555 123 4567</p>
+<p><i data-lucide="mail"></i>hello@estora.com</p>
+<p><i data-lucide="map-pin"></i>123 Real Estate Ave, NY</p>
 </div>
-<p style="margin-top:16px;display:flex;gap:8px;align-items:center"><i data-lucide="phone" style="width:18px;height:18px"></i>+1 552 1234997</p>
-<p style="display:flex;gap:8px;align-items:center"><i data-lucide="mail" style="width:18px;height:18px"></i>adamsmith221@gmail.com</p>
-<a class="btn btn-outline btn-block" style="margin-top:24px" href="09-dashboard.html"><i data-lucide="user"></i>View agent profile</a>
-</div></aside>
-<!-- form -->
-<form class="card card-pad" id="contactForm" novalidate>
-<div class="row2">
-<div class="field"><label for="name">Full name <span class="req">*</span></label><input class="input" id="name" type="text" placeholder="Sarah Johnson" required><p class="error-text" id="nameErr" hidden><i data-lucide="alert-circle"></i>Please enter your full name.</p></div>
-<div class="field"><label for="email">Email <span class="req">*</span></label><input class="input" id="email" type="email" placeholder="sarah@example.com" required><p class="error-text" id="emailErr" hidden><i data-lucide="alert-circle"></i>Please enter a valid email address.</p></div>
 </div>
-<div class="row2">
-<div class="field"><label for="phone">Phone</label><input class="input" id="phone" type="tel" placeholder="+1 555 123 4567"></div>
-<div class="field"><label for="date">Preferred date</label><input class="input" id="date" type="date"></div>
 </div>
-<div class="field"><label>Preferred contact</label><div class="toggle" style="margin:0"><button type="button" class="active" onclick="setPref(this)">Call me</button><button type="button" onclick="setPref(this)">Email me</button></div></div>
-<div class="field"><label for="msg">Message <span class="req">*</span></label><textarea class="input" id="msg" placeholder="Hi Adam, I would like to book a viewing for the Modern Villa in Beverly Hills this weekend.">Hi Adam, I would like to book a viewing for the Modern Villa in Beverly Hills this weekend.</textarea><p class="error-text" id="msgErr" hidden><i data-lucide="alert-circle"></i>Please write a short message.</p></div>
-<label class="check" style="margin-bottom:24px"><input type="checkbox" checked> <span>Send me similar homes in Beverly Hills.</span></label>
-<div style="display:flex;gap:16px"><button class="btn btn-gold" type="submit" style="flex:1"><i data-lucide="send"></i>Send Message</button><a class="btn btn-outline" href="index.html">Cancel</a></div>
-<p class="hint">By sending this message you agree to be contacted about this property. We never share your details.</p>
+<form class="contact-form" id="contactForm" novalidate>
+<div class="field"><input class="input" id="name" type="text" placeholder="Your Name" aria-label="Your Name" required><p class="error-text" id="nameErr" hidden><i data-lucide="alert-circle"></i>Please enter your name.</p></div>
+<div class="field"><input class="input" id="email" type="email" placeholder="Your Email" aria-label="Your Email" required><p class="error-text" id="emailErr" hidden><i data-lucide="alert-circle"></i>Please enter a valid email address.</p></div>
+<div class="field"><textarea class="input" id="msg" placeholder="Your Message" aria-label="Your Message" style="min-height:192px"></textarea><p class="error-text" id="msgErr" hidden><i data-lucide="alert-circle"></i>Please write a short message.</p></div>
+<button class="btn btn-gold btn-block" type="submit"><i data-lucide="send"></i>Send Message</button>
+<p class="hint">We reply within 24 hours. We never share your details.</p>
 </form>
-</div></div></main>
+</div>
+</div></main>
 <footer class="footer"><div class="wrap footer-inner"><span>ESTORA — Find Your Place. Live Your Story.</span><span><a href="07-signup.html">Sign up</a> · <a href="08-signin.html">Sign in</a> · <a href="09-dashboard.html">Agent Dashboard</a></span></div></footer>
 </div>
-<div class="toast" id="toast"><i data-lucide="check-circle-2"></i><span>Message sent. Adam will reply within 24 hours.</span></div>
-<div class="modal-backdrop" id="modal"><div class="modal"><div class="icon-circle"><i data-lucide="check"></i></div><h2 style="font-size:32px">Message sent</h2><p class="lead" style="margin:16px 0 32px">Thank you. Adam Smith will contact you about the Modern Villa in Beverly Hills.</p><button class="btn btn-gold btn-block" onclick="closeModal()">Done</button><a class="btn btn-outline btn-block" style="margin-top:16px" href="09-dashboard.html">Back to dashboard</a></div></div>
+<div class="toast" id="toast"><i data-lucide="check-circle-2"></i><span id="toastText">Message sent. We will reply within 24 hours.</span></div>
 <script>
 lucide.createIcons();
-function setPref(b){document.querySelectorAll('.toggle button').forEach(x=>x.classList.remove('active'));b.classList.add('active');}
-function closeModal(){document.getElementById('modal').classList.remove('show');}
 document.getElementById('contactForm').addEventListener('submit',function(e){
  e.preventDefault(); let ok=true;
  const name=document.getElementById('name'), email=document.getElementById('email'), msg=document.getElementById('msg');
@@ -64,7 +46,8 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
  check(name,'nameErr',name.value.trim().length>1);
  check(email,'emailErr',/^\S+@\S+\.\S+$/.test(email.value));
  check(msg,'msgErr',msg.value.trim().length>3);
- if(!ok){const t=document.getElementById('toast'); t.classList.add('show','error-toast'); t.querySelector('span').textContent='Please fix the fields marked in red.'; setTimeout(()=>t.classList.remove('show','error-toast'),4000); return;}
- document.getElementById('modal').classList.add('show');
+ const t=document.getElementById('toast');
+ if(!ok){t.classList.add('show','error-toast'); document.getElementById('toastText').textContent='Please fix the fields marked in red.'; setTimeout(()=>t.classList.remove('show','error-toast'),4000); return;}
+ t.classList.remove('error-toast'); document.getElementById('toastText').textContent='Message sent. We will reply within 24 hours.'; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),4000);
 });
 </script></body></html>
